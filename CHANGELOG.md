@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.12 (2026-12-02)
+
+**修 #1：抽帧链（`frames:`）把视频路径当图片上送，`media_read_video` 在该链必失败（`unsupported image type: *.mp4`）。**
+
+- `openai-vl.ts` 新增单一真源 `imagePayloadItems(req)`：`frames` 非空时优先帧清单，`media === 'image'` 且无帧才退回 `req.path`；`buildVlContent` 与 `registered` 两个消费方共用，不再是「两处各写一半」。
+- 抽帧路把 `req.media` 改写成 `'image'` 以复用图片链，但证据形状改按 `evidenceMedia`（有帧 = `video` → timeline），不再把视频帧结果标成 image regions。
+- `registered.ts` 抽帧路逐帧 `saveImage` 并带 `Frame at t=…s` 文本块（此前整条 frames 载荷落进单文件分支）。
+- 新增回归 `tests/frames-chain.test.ts`（6 例：打桩 ffmpeg 桥、视频路径不落盘，任何「把 `req.path` 当图片发」的旧行为都会以 ENOENT 失败）。
+- 门禁：`typecheck` 干净，`vitest` 137/137。0.3.9 / 0.3.10 / 0.3.11 三个发布包逐字节相同地带着这个缺陷。
+
 ## 0.3.7 (2026-11-26)
 
 **设置卡底栏 Star 快车道：★ 直接打开仓库页（不再只静默收起），隐藏独立成 ×。**

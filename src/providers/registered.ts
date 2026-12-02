@@ -17,7 +17,7 @@ import type { LensRequest, Provider } from '../router/registry.ts'
 import type { DiscoverySnapshot, ModelSelection } from '../discovery.ts'
 import { resolveSelection } from '../discovery.ts'
 import { evidenceFromModelJson, extractJsonBlock } from './evidence-parse.ts'
-import { EVIDENCE_INSTRUCTION, imageMediaType } from './openai-vl.ts'
+import { EVIDENCE_INSTRUCTION, imageMediaType, imagePayloadItems } from './openai-vl.ts'
 
 /** saveImage 词表（bmp 不在内：这类图片由 configured 端点兜）。 */
 const SAVEABLE_IMAGE_TYPES: ReadonlySet<string> = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif'])
@@ -54,14 +54,18 @@ export async function callRegisteredModel(
 
   const providerName = `${req.media === 'image' ? 'registered' : 'multimodal'}:${selection.provider}/${selection.model}`
 
-  if (req.media === 'image') {
-    const mediaType = imageMediaType(req.path)
-    if (mediaType === undefined || !SAVEABLE_IMAGE_TYPES.has(mediaType)) {
-      throw new Error(`registered route cannot ingest ${mediaType ?? 'this image type'} (attachment wordlist: png/jpeg/webp/gif)`)
+  const payload = imagePayloadItems(req)
+  if (payload.length > 0) {
+    for (const item of payload) {
+      const mediaType = imageMediaType(item.path)
+      if (mediaType === undefined || !SAVEABLE_IMAGE_TYPES.has(mediaType)) {
+        throw new Error(`registered route cannot ingest ${mediaType ?? `unknown type (${item.path})`} (attachment wordlist: png/jpeg/webp/gif)`)
+      }
+      const data = await readFile(item.path)
+      const ref = await deps.attachments.saveImage({ data, mediaType: mediaType as ImageMediaType, name: basename(item.path) })
+      if (item.t !== undefined) blocks.push({ type: 'text', text: `Frame at t=${item.t.toFixed(2)}s:` })
+      blocks.push({ type: 'image', attachment: ref })
     }
-    const data = await readFile(req.path)
-    const ref = await deps.attachments.saveImage({ data, mediaType: mediaType as ImageMediaType, name: basename(req.path) })
-    blocks.push({ type: 'image', attachment: ref })
   } else {
     const data = await readFile(req.path)
     const ref: FileAttachmentRef = await deps.attachments.saveFile({ data, name: basename(req.path) })
@@ -82,12 +86,14 @@ export async function callRegisteredModel(
     }
   }
 
+  // 抽帧路 req.media 是 'image'（复用图片链），证据形状仍按 video 走 timeline。
+  const evidenceMedia: MediaKind = (req.frames?.length ?? 0) > 0 ? 'video' : req.media
   const parsed = extractJsonBlock(text)
   const chunk = parsed !== undefined
-    ? evidenceFromModelJson(parsed, req.media, evidenceSource(req), providerName)
+    ? evidenceFromModelJson(parsed, evidenceMedia, evidenceSource(req), providerName)
     : undefined
   if (chunk !== undefined) return chunk
-  if (req.media === 'image' && text.trim() !== '') {
+  if (evidenceMedia === 'image' && text.trim() !== '') {
     return makeChunk({
       kind: 'image',
       source: evidenceSource(req),

@@ -235,16 +235,26 @@ export async function callVlWithRotation(
   })
 }
 
-function framesOf(req: LensRequest): { t: number; path: string }[] {
-  return req.frames ?? []
+/** 图片载荷项：抽帧路优先用帧，单图路用 req.path。 */
+export interface ImagePayloadItem {
+  t?: number
+  path: string
+}
+
+/**
+ * 图片载荷选择（单一真源，openai-vl 与 registered 共用）。
+ * frames 非空 = 抽帧路的视频帧清单，此时**不得**把 req.path（视频）当图片发。
+ */
+export function imagePayloadItems(req: LensRequest): ImagePayloadItem[] {
+  const frames = req.frames ?? []
+  if (frames.length > 0) return frames.map((f) => ({ t: f.t, path: f.path }))
+  return req.media === 'image' ? [{ path: req.path }] : []
 }
 
 /** 构建 OpenAI chat 多模态 content（文本指令 + 图片/帧）。 */
 export async function buildVlContent(req: LensRequest, instruction?: string): Promise<unknown[]> {
   const content: unknown[] = [{ type: 'text', text: `${EVIDENCE_INSTRUCTION}${instruction !== undefined ? ` Focus: ${instruction}` : ''}` }]
-  const items: { t?: number; path: string }[] = req.media === 'image'
-    ? [{ path: req.path }]
-    : framesOf(req).map((f) => ({ t: f.t, path: f.path }))
+  const items = imagePayloadItems(req)
   for (const item of items) {
     const mediaType = imageMediaType(item.path)
     if (mediaType === undefined) throw new Error(`unsupported image type: ${item.path}`)
@@ -276,9 +286,11 @@ export async function runOpenAiVl(
 ): Promise<Chunk> {
   const content = await buildVlContent(req, req.instruction)
   const result = await callVlWithRotation(config, content, signal)
+  // 抽帧路把 req.media 改写成了 'image'（复用图片链），但证据形状仍应是 video（timeline）。
+  const evidenceMedia: MediaKind = (req.frames?.length ?? 0) > 0 ? 'video' : req.media
   const parsed = extractJsonBlock(result.text)
   const chunk = parsed !== undefined
-    ? evidenceFromModelJson(parsed, req.media, { path: req.path, sizeBytes: req.sizeBytes, ...(req.durationSec !== undefined ? { durationSec: req.durationSec } : {}) }, providerName)
+    ? evidenceFromModelJson(parsed, evidenceMedia, { path: req.path, sizeBytes: req.sizeBytes, ...(req.durationSec !== undefined ? { durationSec: req.durationSec } : {}) }, providerName)
     : undefined
   if (chunk !== undefined) {
     return result.keyIndex !== undefined
@@ -288,7 +300,7 @@ export async function runOpenAiVl(
   const advice = unusableOutputAdvice(result.finishReason)
   // 图片裸文本降级可用；视频帧裸文本包成 timeline 单条（截断时降级会传播半截答案，
   // 标 length 判因让人知道该提高上限而不是怀疑形状）。
-  if (req.media === 'image') {
+  if (evidenceMedia === 'image') {
     return makeChunk({
       kind: 'image',
       source: { path: req.path, sizeBytes: req.sizeBytes },
@@ -302,7 +314,7 @@ export async function runOpenAiVl(
     })
   }
   return makeChunk({
-    kind: req.media as MediaKind,
+    kind: evidenceMedia,
     source: { path: req.path, sizeBytes: req.sizeBytes, ...(req.durationSec !== undefined ? { durationSec: req.durationSec } : {}) },
     timeline: [{ t: 0, text: result.text }],
     meta: { provider: providerName, degraded: 'unstructured-response' },
