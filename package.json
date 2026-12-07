@@ -55,7 +55,9 @@
     "check:line": "node scripts/check-line.mjs",
     "hosts:check": "node scripts/sync-hosts.mjs",
     "hosts:write": "node scripts/sync-hosts.mjs --write",
-    "prepack": "npm run build && npm run hosts:check"
+    "prepack": "npm run build && npm run hosts:check",
+    "check:version": "node scripts/star-version.mjs --check",
+    "prebuild": "node scripts/star-version.mjs"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "^3.18.4"
