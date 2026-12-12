@@ -26,7 +26,7 @@ export interface LensCardProps {
   t: (key: string) => string
 }
 
-const surface = 'var(--dsw-alias-bg-surface, rgba(127,127,127,0.12))'
+const surface = 'var(--dsw-alias-bg-layer-3, rgba(127,127,127,0.12))'
 const labelColor = 'var(--dsw-alias-label-primary, inherit)'
 const hintColor = 'var(--dsw-alias-label-secondary, rgba(127,127,127,0.7))'
 

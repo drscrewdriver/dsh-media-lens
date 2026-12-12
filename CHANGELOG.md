@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.13 (2026-12-12)
+
+**设置卡在深色主题下仍是浅色底：卡片底色写死 `--dsw-alias-bg-surface`，该 token 在宿主深色主题下不存在，回退值 `rgba(127,127,127,0.12)` 之外的部分于是落在白底上。**
+
+- `src/client/MediaLensSettingsCard.tsx` 的 `surface` 改用 `--dsw-alias-bg-layer-3`（宿主深浅两套主题都定义），回退值不变——中性半透明，深浅都不会留下浅色块。
+- 新增回归 `tests/no-frozen-color-scheme.test.ts`：断言 `src/` 中不再出现 `--dsw-alias-bg-surface`、也不再出现 `colorScheme` 内联样式；回退任一改动即变红。
+- 门禁：`typecheck` 干净，`vitest` 10 files / 全绿。
+
 ## 0.3.12 (2026-12-02)
 
 **修 #1：抽帧链（`frames:`）把视频路径当图片上送，`media_read_video` 在该链必失败（`unsupported image type: *.mp4`）。**
