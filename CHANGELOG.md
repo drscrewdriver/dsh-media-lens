@@ -1,3 +1,11 @@
+## Unreleased
+
+**宿主线上界解绑到 0.3.0-rc.1：声明面跟上，代码零改动。**
+
+- `scripts/hosts.mjs` 的支持线补 `0.2.2-rc.5` 与 `0.3.0-rc.1`，上界统一 `<0.4.0-0`（原先停在 `<0.3.0-0`，0.3 线装机被 `hosts:check` 的 drift 闸拒入）；`dsh.plugin.json` 与 `package.json#engines.dsh` 经 `sync-hosts --write` 同步为同一条范围。
+- 验证：0.3.0-rc.1 保留场 `farm add` 通过、`--dump-config` 见条目、冒烟绿（HTTP 303）；0.2.2-rc.5 侧同一条范围不被缩窄。
+- 无 src 改动：本仓对 useAnchoredPosition / 包根导入 / Session 构造三处 0.3 换血面无命中。
+
 # Changelog
 
 ## 0.3.13 (2026-12-12)

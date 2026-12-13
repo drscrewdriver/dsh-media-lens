@@ -66,13 +66,13 @@
     "dsh-llm-openai-completions": ">=0.4.4",
     "dsh-thinking-levels": ">=4.4.4",
     "@deepseek-ai/cordis": "^4.0.2",
-    "@deepseek-ai/dsh-attachment": ">=0.1.7-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-locale": ">=0.1.7-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-ui-settings": ">=0.1.7-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.7-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-llm": ">=0.1.7-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.1.7-rc.1 <0.3.0-0",
-    "react": ">=18 <19"
+    "@deepseek-ai/dsh-attachment": ">=0.1.7-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-locale": ">=0.1.7-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.1.7-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.7-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.1.7-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.1.7-rc.1 <0.4.0-0",
+    "react": "^18.2.0 || ^19.0.0"
   },
   "peerDependenciesMeta": {
     "dsh-llm-openai-completions": {
@@ -118,7 +118,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.1.7-rc.1 <0.3.0-0"
+    "dsh": ">=0.1.7-rc.1 <0.4.0-0"
   },
   "keywords": [
     "deepseek-harness",
