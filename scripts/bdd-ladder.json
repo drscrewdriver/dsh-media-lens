@@ -298,7 +298,7 @@
       "rcVersion": "0.3.37-rc.1",
       "type": "B",
       "published": {
-        "rc": false,
+        "rc": true,
         "release": false
       }
     },
