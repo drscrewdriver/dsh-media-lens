@@ -5,7 +5,7 @@
 # @bdd-anchor: VIDEO_MAX_SEC
 # @bdd-anchor: AUDIO_SEGMENT_SEC
 # @bdd-anchor: IMAGE_SOFT_BYTES
-# @bdd-hash: 81c3676df772
+# @bdd-hash: 269857573162
 
 Feature: router/budget
   作为本仓维护者

@@ -5,7 +5,7 @@
 # @bdd-anchor: clip
 # @bdd-anchor: renderLines
 # @bdd-anchor: describeSection
-# @bdd-hash: ebc13be2352a
+# @bdd-hash: aa69819663ef
 
 Feature: tui-command
   作为本仓维护者

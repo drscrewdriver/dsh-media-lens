@@ -5,7 +5,7 @@
 # @bdd-anchor: resolveConfig
 # @bdd-anchor: DEFAULT_CONFIG
 # @bdd-anchor: parseModelSelection
-# @bdd-hash: a15865b58848
+# @bdd-hash: 32a30d67aafb
 
 Feature: index
   作为本仓维护者

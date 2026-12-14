@@ -5,7 +5,7 @@
 # @bdd-anchor: EMPTY_SNAPSHOT
 # @bdd-anchor: discoverRegisteredModels
 # @bdd-anchor: ModelSelection
-# @bdd-hash: ca67a7246972
+# @bdd-hash: 85fcbac75b65
 
 Feature: discovery
   作为本仓维护者

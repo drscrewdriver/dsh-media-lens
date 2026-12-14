@@ -5,7 +5,7 @@
 # @bdd-anchor: detachConfigCells
 # @bdd-anchor: resolveConfig
 # @bdd-anchor: parseModelSelection
-# @bdd-hash: f5a63f6c1b78
+# @bdd-hash: 117758680884
 
 Feature: config
   作为本仓维护者
