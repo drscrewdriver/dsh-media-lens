@@ -4,4 +4,5 @@ lib/
 .check-line-tmp/
 .compat-results/
 *.log
+.local/
 .DS_Store
