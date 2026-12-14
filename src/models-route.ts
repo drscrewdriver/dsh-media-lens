@@ -42,8 +42,10 @@ export function wireModelsRoute(ctx: Context, getSnapshot: () => DiscoverySnapsh
     const typed = res as ResLike | undefined
     if (typeof typed?.writeHead !== 'function' || typeof typed?.end !== 'function') return
     try {
+      // Serialize first: a head already sent cannot be replaced by the 500 branch.
+      const body = JSON.stringify(serialize(getSnapshot()))
       typed.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' })
-      typed.end(JSON.stringify(serialize(getSnapshot())))
+      typed.end(body)
     } catch (error) {
       typed.writeHead(500, { 'content-type': 'application/json; charset=utf-8' })
       typed.end(JSON.stringify({ ok: false, error: error instanceof Error ? error.message : String(error) }))

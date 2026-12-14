@@ -1,6 +1,6 @@
 # @bdd-source: src/models-route.ts
 # @bdd-anchor: wireModelsRoute
-# @bdd-hash: 2d4e61fe4176
+# @bdd-hash: 7cf891c5fe56
 
 Feature: models-route
   作为本仓维护者
