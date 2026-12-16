@@ -31,6 +31,12 @@ export const supportedHosts = Object.freeze([
   '0.2.2-rc.1',
   '0.2.2-rc.5',
   '0.3.0-rc.1',
+  // 0.3.0-rc.2 / rc.3（2026-12-17）：rc.2 是 CUA 转内置设置车、rc.3 是阻塞提问超时 +
+  // 内置 chat preset 收紧。本插件消费 settings.section / dsh-family.tab /
+  // plugins.bundle.config / configForms 四个设置面席位与 attachment/llm/tools 三组
+  // 宿主包——rc.2↔rc.3 两侧槽位与消费面逐点无变化，故只做声明补全。
+  '0.3.0-rc.2',
+  '0.3.0-rc.3',
 ])
 
 /** peerDependencies 共用的枚举串（精确枚举无暗坑）。 */

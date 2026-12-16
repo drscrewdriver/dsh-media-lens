@@ -1,3 +1,11 @@
+## 0.3.47 (2026-12-17)
+
+**支持线补 0.3.0-rc.2 / rc.3（声明面更新；矩阵未复跑）。**
+
+- scripts/hosts.mjs 支持线补 `0.3.0-rc.2`（CUA 转内置设置车）与 `0.3.0-rc.3`（阻塞提问超时 + 内置 chat preset 收紧）；README host-compat 管理块随 sync 下发。
+- 消费面逐点核对 rc.2↔rc.3 零变化：`settings.section` 199/199、`plugins.bundle.config` 80/80、`configForms` 228/228 命中数全等；`@deepseek-ai/dsh-attachment`（4 子路径）/ `dsh-llm`（9）/ `dsh-tools`（5）导出面逐字相同。
+- 未跑 farm 矩阵：本版只动声明，代码与产物契约零改动（措辞见上，勿读作「实测通过」）。
+
 ## 0.3.46 (2026-12-13)
 
 **宿主线上界解绑到 0.3.0-rc.1：支持线补两版，React peer 一并放宽。**
