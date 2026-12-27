@@ -1,10 +1,10 @@
 {
   "id": "dsh-external/dsh-media-lens",
-  "version": "0.3.47",
+  "version": "0.3.48-rc.1",
   "main": "./lib/index.js",
   "description": "Media evidence lens + provider router for DeepSeek Harness (media_read_video / media_read_audio / media_read_image); optional peers dsh-thinking-levels + dsh-llm-openai-completions power multimodal true-send.",
   "engines": {
-    "dsh": ">=0.1.7-rc.1 <0.4.0-0"
+    "dsh": ">=0.1.7-rc.1 <0.5.0-0"
   },
   "contributes": {
     "tools": [],

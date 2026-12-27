@@ -36,11 +36,11 @@ export const supportedHosts = Object.freeze([
   // plugins.bundle.config / configForms 四个设置面席位与 attachment/llm/tools 三组
   // 宿主包——rc.2↔rc.3 两侧槽位与消费面逐点无变化，故只做声明补全。
   '0.3.0-rc.2',
-  '0.3.0-rc.3',
+  '0.3.0-rc.3',  '0.4.0-rc.1',
 ])
 
 /** peerDependencies 共用的枚举串（精确枚举无暗坑）。 */
-export const peerRange = `>=${supportedHosts[0]} <0.4.0-0`
+export const peerRange = `>=${supportedHosts[0]} <0.5.0-0`
 /** 已实测宿主细胞：仅供 README 展示 / 矩阵脚本，不再下发给 peer。 */
 export const hostCells = supportedHosts.join(' || ')
 
